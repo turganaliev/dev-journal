@@ -7,12 +7,23 @@
 {% endblock header %}
 
 {% block content %}
-  <h2>
-    <a href="{% url 'signup' %}">Register an account</a> to make
-    your own Dev Journal, and list the topics you're learning about.
-  </h2>
-  <h2>
-    Whenever you learn something new about a topic, make an entry
-    summarizing what you've learned.
-  </h2>
+  {% if user.is_authenticated %}
+    <h2>
+      Welcome back, {{ user.username }}.
+    </h2>
+    <h2>
+      Pick up where you left off in
+      <a href="{% url 'topics' %}">your topics</a>, or
+      <a href="{% url 'new_topic' %}">start a new one</a>.
+    </h2>
+  {% else %}
+    <h2>
+      <a href="{% url 'signup' %}">Register an account</a> to make
+      your own Dev Journal, and list the topics you're learning about.
+    </h2>
+    <h2>
+      Whenever you learn something new about a topic, make an entry
+      summarizing what you've learned.
+    </h2>
+  {% endif %}
 {% endblock content %}
